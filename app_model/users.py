@@ -3,8 +3,6 @@ import sqlite3
 import bcrypt
 
 
-# ---- passwords (Week 9) -----------------------------------------------------
-
 def generate_hash(password):
     """Turn a password into a bcrypt hash (returned as text)."""
     byte_password = password.encode("utf-8")
@@ -30,14 +28,12 @@ def strong_password(password):
     return errors
 
 
-# ---- SQL: create, read, update, delete -------------------------------------
-
-def add_user(conn,fname, lname, email, username, password_hash, role="user"):
+def add_user(conn,fname, lname, username, password_hash, role="user"):
     """INSERT one user. Raises sqlite3.IntegrityError if the username is taken."""
     cur = conn.cursor()
     cur.execute(
-        "INSERT INTO users(fname, lname, email, username, password_hash, role) VALUES (?, ?, ?, ?, ?, ?)",
-        (fname, lname, email, username, password_hash, role),
+        "INSERT INTO users(fname, lname, email, username, password_hash, role) VALUES (?, ?, ?, ?, ?)",
+        (fname, lname, username, password_hash, role),
     )
     conn.commit()
 
@@ -69,9 +65,7 @@ def delete_user(conn, username):
     conn.commit()
     
 
-# ---- register and log in (Week 9, now using the database) --------------------
-
-def register_user(conn, fname, lname, email, username, password):
+def register_user(conn, fname, lname, username, password):
     """Add a new user. Returns (True or False, a message)."""
     fname = fname.strip()
     if fname == "" or (fname.isalpha() == False):
@@ -79,8 +73,6 @@ def register_user(conn, fname, lname, email, username, password):
     lname = lname.strip()
     if lname == "" or (lname.isalpha() == False):
         return False, "Last name is not valid."
-    if email == "" :
-        return False, "Email address is not valid."
     username = username.strip()
     if username == "":
         return False, "Username cannot be empty."
