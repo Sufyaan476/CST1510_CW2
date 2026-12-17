@@ -4,8 +4,8 @@ def create_user_table(conn):
     cur.execute("""
         CREATE TABLE IF NOT EXISTS users (
             id            INTEGER PRIMARY KEY AUTOINCREMENT,  
-            first_name    TEXT NOT NULL,
-            Last_name     TEXT NOT NULL,
+            fname    TEXT NOT NULL,
+            lname     TEXT NOT NULL,
             username      TEXT NOT NULL UNIQUE COLLATE NOCASE,
             password_hash TEXT NOT NULL,
             role          TEXT DEFAULT 'user'
