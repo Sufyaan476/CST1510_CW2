@@ -1,6 +1,10 @@
-REQUIREMENTS = ["streamlit", "pandas", "requests", "bcrypt", "openai", "plotly", "pycountry", "matplotlib"]
-for lib in REQUIREMENTS:
-    print(lib)
-
+streamlit
+pandas
+requests
+bcrypt
+openai
+plotly
+pycountry
+matplotlib
 
 
