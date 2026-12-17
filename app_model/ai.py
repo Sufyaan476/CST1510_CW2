@@ -1,13 +1,12 @@
 from openai import OpenAI, OpenAIError
 
-# ---- Settings ------------------------------------------------------------------
-AI_PROVIDER = "groq"            # "groq" or "openai"
+
+AI_PROVIDER = "groq"            
 AI_SETTINGS = {
     "groq":   {"base_url": "https://api.groq.com/openai/v1", "model": "openai/gpt-oss-120b"},
     "openai": {"base_url": None,                              "model": "gpt-4o-mini"},
 }
-# Model names change over time. If you get a "model not found" error, look at the
-# provider's current model list and paste a current name into "model" above.
+
 
 SYSTEM_PROMPT = (
     "You are a careful data assistant inside a small app. You are given a summary "
