@@ -1,4 +1,4 @@
-REQUIREMENTS = ["streamlit", "pandas", "requests", "bcrypt", "openai", "plotly", "pycountry"]
+REQUIREMENTS = ["streamlit", "pandas", "requests", "bcrypt", "openai", "plotly", "pycountry", "matplotlib"]
 for lib in REQUIREMENTS:
     print(lib)
 
