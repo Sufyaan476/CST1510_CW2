@@ -101,9 +101,9 @@ def migrate_users_file(conn, path):
     added = 0
     with open(path, "r") as file:
         for line in file:
-            fname, lname, name, password_hash = line.strip().split(",", 1)
+            name, password_hash = line.strip().split(",", 1)
             if get_user(conn, name) is None:
-                add_user(conn, fname, lname, name, password_hash)
+                add_user(conn, name, password_hash)
                 added += 1
     return added
 
