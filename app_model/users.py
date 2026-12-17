@@ -90,7 +90,7 @@ def register_user(conn, fname, lname, username, password):
 def login_user(conn, username, password):
     """Check a username and password. Returns (True or False, a message)."""
     user = get_user(conn, username.strip())
-    if user is not None and is_valid_hash(password, user[2]):
+    if user is not None and is_valid_hash(password, user[3]):
         return True, "Welcome back!"
     return False, "Wrong username or password."      # same message for both problems
 
