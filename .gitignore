@@ -1,0 +1,3 @@
+GITIGNORE = ["*.db", ".streamlit/secrets.toml", "__pycache__/", ".pytest_cache/"]
+for pattern in GITIGNORE:
+    print(pattern)
