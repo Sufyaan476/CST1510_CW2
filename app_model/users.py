@@ -40,7 +40,7 @@ def add_user(conn,fname, lname, username, password_hash, role="user"):
 def get_user(conn, username):
     """SELECT one user: (id, username, password_hash, role), or None."""
     cur = conn.cursor()
-    cur.execute("SELECT * FROM users WHERE username = ?", (username,))
+    cur.execute("SELECT id, username, password_hash, role FROM users WHERE username = ?", (username,))
     return cur.fetchone()
 
 
