@@ -32,7 +32,7 @@ def add_user(conn,fname, lname, username, password_hash, role="user"):
     """INSERT one user. Raises sqlite3.IntegrityError if the username is taken."""
     cur = conn.cursor()
     cur.execute(
-        "INSERT INTO users(fname, lname, email, username, password_hash, role) VALUES (?, ?, ?, ?, ?)",
+        "INSERT INTO users(fname, lname, username, password_hash, role) VALUES (?, ?, ?, ?, ?)",
         (fname, lname, username, password_hash, role),
     )
     conn.commit()
