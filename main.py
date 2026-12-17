@@ -1,10 +1,25 @@
 import streamlit as st
+import sqlite3
+from pathlib import Path
 
 from app_model.db import connect_database
 from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
 from app_model.users import get_user, login_user, register_user
 
+DATA_FOLDER = Path(__file__).parent / "DATA"
+
+def ensure_data(conn):
+    """Load DATA/raw.csv into the records table if it is empty or missing."""
+    try:
+        has_data = count_records(conn) > 0
+    except sqlite3.OperationalError:        # the records table does not exist yet
+        has_data = False
+
+    if not has_data:
+        csv_file = DATA_FOLDER / "raw.csv"
+        if csv_file.exists():
+            load_csv(conn, csv_file)
 
 st.set_page_config(page_title="CoviTrack App", layout="wide")
 init_session()
