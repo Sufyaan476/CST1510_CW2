@@ -82,7 +82,7 @@ def register_user(conn, fname, lname, username, password):
     else:
         try:
             add_user(conn, fname, lname,username, generate_hash(password))
-        except sqlite3.IntegrityError:          # the UNIQUE rule on username
+        except sqlite3.IntegrityError:          
             return False, "That username is already taken."
         return True, "Registered. You can log in now."
 
@@ -90,9 +90,9 @@ def register_user(conn, fname, lname, username, password):
 def login_user(conn, username, password):
     """Check a username and password. Returns (True or False, a message)."""
     user = get_user(conn, username.strip())
-    if user is not None and is_valid_hash(password, user[3]):
+    if user is not None and is_valid_hash(password, user[2]):
         return True, "Welcome back!"
-    return False, "Wrong username or password."      # same message for both problems
+    return False, "Wrong username or password."      
 
 def migrate_users_file(conn, path):
     """Copy the users from the Week 9 users.txt into the database. Returns how many were added."""
