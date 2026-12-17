@@ -2,7 +2,5 @@ REQUIREMENTS = ["streamlit", "pandas", "requests", "bcrypt", "openai", "plotly",
 for lib in REQUIREMENTS:
     print(lib)
 
-GITIGNORE = ["*.db", ".streamlit/secrets.toml", "__pycache__/", ".pytest_cache/"]
-for pattern in GITIGNORE:
-    print(pattern)
+
 
