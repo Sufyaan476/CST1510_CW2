@@ -12,7 +12,7 @@ conn = connect_database()
 
 try:
     df = get_all_records(conn)
-except Exception:          # the records table does not exist yet
+except Exception:          
     st.info("The database has no data yet. Run `python load_data.py` in the terminal first.")
     st.stop()
 

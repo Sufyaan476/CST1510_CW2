@@ -29,8 +29,7 @@ if df.empty:
     st.stop()
 
 
-# ---------- 1. Add ISO-3 codes ----------
-# Your file uses names like "UK", "UAE" and "S. Korea" that pycountry doesn't know
+
 NAME_FIXES = {
     "UK": "GBR", "UAE": "ARE", "Turkey": "TUR", "Swaziland": "SWZ",
     "St. Barth": "BLM", "Sint Maarten": "SXM", "Saint Pierre Miquelon": "SPM",
@@ -50,8 +49,7 @@ def to_iso3(name):
 
 df["code"] = df["country"].apply(to_iso3)
 
-# ---------- 2. Metrics ----------
-# Cruise ships (population 0, no code) drop out here
+
 map_df = df[(df["population"] > 0) & (df["cases"] > 0) & df["code"].notna()].copy()
 map_df["cases_per_100k"] = map_df["cases"] / map_df["population"] * 100_000
 map_df["deaths_per_100k"] = map_df["deaths"] / map_df["population"] * 100_000
