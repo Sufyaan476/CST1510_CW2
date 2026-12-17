@@ -28,7 +28,7 @@ def strong_password(password):
     return errors
 
 
-def add_user(conn,fname, lname, username, password_hash, role="user"):
+def add_user(conn, fname, lname, username, password_hash, role="user"):
     """INSERT one user. Raises sqlite3.IntegrityError if the username is taken."""
     cur = conn.cursor()
     cur.execute(
@@ -94,6 +94,17 @@ def login_user(conn, username, password):
         return True, "Welcome back!"
     return False, "Wrong username or password."      
 
-
+def migrate_users_file(conn, path):
+    """Copy the users from the Week 9 users.txt into the database. Returns how many were added."""
+    if not path.exists():
+        return 0
+    added = 0
+    with open(path, "r") as file:
+        for line in file:
+            fname, lname, name, password_hash = line.strip().split(",", 1)
+            if get_user(conn, name) is None:
+                add_user(conn, fname, lname, name, password_hash)
+                added += 1
+    return added
 
 
