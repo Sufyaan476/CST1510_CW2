@@ -13,3 +13,6 @@ def create_user_table(conn):
     """)
     conn.commit()
 
+conn = connect_database()
+create_user_table(conn)
+ensure_records(conn, Path(__file__).parent / "DATA" / "raw.csv")
