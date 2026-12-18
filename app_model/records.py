@@ -67,3 +67,11 @@ def delete_record(conn, row_id):
     cur.execute(f"DELETE FROM {TABLE} WHERE rowid = ?", (row_id,))
     conn.commit()
     return cur.rowcount
+
+def ensure_records(conn, csv_path):
+    """Load the CSV into the records table if the table is missing or empty."""
+    cur = conn.cursor()
+    cur.execute("SELECT name FROM sqlite_master WHERE type = 'table' AND name = ?", (TABLE,))
+    if cur.fetchone() is None or count_records(conn) == 0:
+        return load_csv(conn, csv_path)
+    return 0
