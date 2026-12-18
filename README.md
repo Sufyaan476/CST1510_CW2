@@ -39,3 +39,9 @@ streamlit run main.py
 - The `.env` file is included in `.gitignore` to prevent it from being uploaded to GitHub.
 - User passwords are securely hashed before being stored in the database.
 - Parameterised SQL queries are used to prevent SQL injection.
+
+## Repo link
+- https://github.com/Sufyaan476/CST1510_CW2
+
+## WebApp link
+- https://covitrack.streamlit.app
